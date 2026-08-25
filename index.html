@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo CRUD Application</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+        integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <!-- Todo -->
+            <div class="col-md-10 mt-3">
+                <div class="card todoCard">
+                    <div class="card-body">
+                        <form id="form">
+
+                            <!-- Task Name -->
+                            <div class="form-group">
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <label for="task" class="">Task Name</label>
+                                    </div>
+
+                                    <div class="col-md-9">
+                                        <input type="text" class="form-control" id="task">
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Priority -->
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label for="priority">Priority</label>
+                                    </div>
+
+                                    <div class="col-md-9">
+
+                                        <div>
+                                            <label for="low"><input type="radio" name="priority" value="Low"
+                                                    id="low">Low</label>
+                                        </div>
+                                        <div>
+                                            <label for="medium"><input type="radio" name="priority" value="Medium"
+                                                    id="medium">Medium</label>
+                                        </div>
+                                        <div>
+                                            <label for="high"><input type="radio" name="priority" value="High"
+                                                    id="high">High</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="form-group">
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <label for="category" class="">Category</label>
+                                    </div>
+
+                                    <div class="col-md-9">
+                                        <select name="category" id="category" class="form-control">
+                                            <option value="" disabled>Select Category</option>
+                                            <option value="Work">Work</option>
+                                            <option value="Personal">Personal</option>
+                                            <option value="Study">Study</option>
+                                            <option value="Shopping">Shopping</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="form-group">
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <label for="status" class="">Status</label>
+                                    </div>
+
+                                    <div class="col-md-9">
+                                        <select name="status" id="status" class="form-control">
+                                            <option value="" disabled selected>Select Status</option>
+                                            <option value="Pending">Pending</option>
+                                            <option value="In Progress">In Progress</option>
+                                            <option value="Completed">Completed</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Due Date -->
+                            <div class="form-group">
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <label for="date" class="">Due Date</label>
+                                    </div>
+
+                                    <div class="col-md-9">
+                                        <input type="date" class="date" id="date">
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- button -->
+                            <div class="form-group">
+                                <div class="row">
+
+                                    <div class="col-md-9 offset-md-3">
+                                        <button class="btn-btn-sm btn-block btn-primary" id="submitBtn">Add Todo</button>
+                                    </div>
+                                    <div class="col-md-9 offset-md-3">
+                                        <button type="button" class="btn-btn-sm btn-block btn-primary d-none" id="updateBtn">Update Todo</button>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="col-md-10 mt-3">
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Sr.No.</th>
+                                    <th>Task Name</th>
+                                    <th>Priority</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Due Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="todoContainer">
+                                <!-- <tr>
+                                    <td>1</td>
+                                    <td>hello</td>
+                                    <td>df</td>
+                                    <td>df</td>
+                                    <td>df</td>
+                                    <td>344</td>
+                                    <td class="d-flex justify-content-between">
+                                        <i class="fa-solid fa-pen-to-square fa-2x text-primary"></i>
+                                        <i class="fa-solid fa-trash-can fa-2x text-danger"></i>
+                                    </td>
+                                </tr> -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./assets/js/app.js"></script>
+</body>
+
+</html>

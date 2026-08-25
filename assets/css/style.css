@@ -1,0 +1,45 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f6fa;
+}
+
+.todoCard {
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+label {
+    font-weight: 500;
+}
+
+.date {
+    height: 38px;
+    padding: 6px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+}
+
+.date:focus,
+.date:hover {
+    outline: none;
+    border-color: #80bdff;
+    border-radius: 4px;
+}
+
+#todoContainer td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+#todoContainer i {
+    cursor: pointer;
+}
+
+#todoContainer i:hover {
+    transform: scale(1.1);
+}
